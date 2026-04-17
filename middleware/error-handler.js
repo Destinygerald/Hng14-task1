@@ -1,5 +1,3 @@
-import { connectDb } from "../config/db.js";
-
 export class ExternalApiError extends Error {
   constructor(message, statusCode = 502) {
     super(message);
@@ -15,8 +13,6 @@ export class APIError extends Error {
 }
 
 export function asyncHandler(func) {
-  Promise.resolve(connectDb());
-
   return function (req, res, next) {
     Promise.resolve(func(req, res, next)).catch(next);
   };

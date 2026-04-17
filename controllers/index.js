@@ -2,10 +2,12 @@ import { APIError, ExternalApiError } from "../middleware/error-handler.js";
 import { validateProfileCreate } from "../utils/validator.js";
 import { ProfileRepository } from "../repository/profile-repository.js";
 import { assignGroup, selectCountry } from "../utils/functions.js";
+import { connectDb } from "../config/db.js";
 
 const DbProfile = new ProfileRepository();
 
 export async function createProfile(req, res) {
+  await connectDb();
   const { error } = validateProfileCreate(req.body);
 
   if (error) throw new APIError("Bad Request: Missinog or empty name", 400);
@@ -72,6 +74,7 @@ export async function createProfile(req, res) {
 }
 
 export async function getProfile(req, res) {
+  await connectDb();
   const { id } = req.params;
 
   const result = await DbProfile.getById(id);
@@ -85,6 +88,7 @@ export async function getProfile(req, res) {
 }
 
 export async function getAllProfile(req, res) {
+  await connectDb();
   const result = await DbProfile.getAll();
 
   return res.status(200).json({
@@ -95,6 +99,7 @@ export async function getAllProfile(req, res) {
 }
 
 export async function deleteProfile(req, res) {
+  await connectDb();
   const { id } = req.params;
 
   const result = await DbProfile.deleteById(id);
