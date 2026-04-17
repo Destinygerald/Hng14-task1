@@ -14,4 +14,8 @@ app.use(
 
 app.use("/api/profiles", Routes);
 
+app.get("/", (req, res) => {
+  res.send("Express on Vercel");
+});
+
 app.use(globalErrorHandler);
